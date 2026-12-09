@@ -1,0 +1,27 @@
+{
+  "groom": { "name": "Abdulla", "parent": "Moideen" },
+  "bride": { "name": "Sahar", "parent": "Ajmal" },
+  "monogram": "A&S",
+  "timezone": "Asia/Kolkata",
+  "timezoneLabel": "India Standard Time",
+  "nikah": {
+    "start": "2026-12-19T16:00:00+05:30",
+    "end": "2026-12-19T18:00:00+05:30",
+    "note": "After Asr prayer",
+    "venue": "Rahmaniya Juma Masjid",
+    "map": "https://share.google/wRBp4kgr0JVKgNFmy"
+  },
+  "reception": {
+    "start": "2026-12-19T18:00:00+05:30",
+    "end": "2026-12-19T23:00:00+05:30",
+    "place": "At the groom’s home",
+    "map": "https://maps.app.goo.gl/YT6U9pwYBmhMdnov8?g_st=iw"
+  },
+  "albumUrl": "https://photos.google.com/",
+  "song": "music/song.mp3",
+  "images": {
+    "hero": "img/hero.jpg",
+    "card": "img/card.jpg",
+    "reception": "img/mosque.jpg"
+  }
+}

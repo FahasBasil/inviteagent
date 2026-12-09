@@ -117,7 +117,7 @@ h2{font:400 clamp(34px,5.6vw,50px)/1.1 Marcellus,Georgia,serif;color:var(--gold2
     </svg>
     <p class="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
     <p class="t">The Nikkah of</p>
-    <div class="nm script">Abdulla <span>&amp;</span> Sahar</div>
+    <div class="nm script"><b data-k="groom" style="font-weight:400">Abdulla</b> <span>&amp;</span> <b data-k="bride" style="font-weight:400">Sahar</b></div>
     <button class="btn" id="open">Open invitation</button>
     <small id="tapm">Tap anywhere for music</small>
   </div>
@@ -163,12 +163,12 @@ body.opened .cap h1 .l{opacity:1;transform:none;filter:none}
   <div>
     <div class="archf">
       <div class="archi">
-        <img src="img/hero.jpg" alt="Painted artwork: a bride in a red gown with her head covered by a red and gold shawl, and a groom in an embroidered ivory sherwani with a maroon shawl, walking hand in hand under crimson silk and brass lanterns.">
+        <img src="img/hero.jpg" data-src="images.hero" alt="Painted artwork: a bride in a red gown with her head covered by a red and gold shawl, and a groom in an embroidered ivory sherwani with a maroon shawl, walking hand in hand under crimson silk and brass lanterns.">
         <div class="cap">
           <p class="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
           <p class="of">The Nikkah of</p>
           <h1 class="script" id="names" aria-label="Abdulla and Sahar">Abdulla &amp; Sahar</h1>
-          <span class="dt">19 · 12 · 2026</span>
+          <span class="dt" data-k="dateDots">19 · 12 · 2026</span>
         </div>
       </div>
     </div>
@@ -205,13 +205,13 @@ body.opened .cap h1 .l{opacity:1;transform:none;filter:none}
     <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
     <div class="flipbox rv" id="card" role="button" tabindex="0" aria-label="Wedding invitation card. Activate to turn it over.">
       <div class="flip">
-        <div class="face front"><img src="img/card.jpg" alt="Front of the invitation: an ivory card with a gold arch, a brass lantern, white jasmine and red roses on crimson velvet."><div class="mono"><b>A&amp;S</b><span>Nikkah · 19 December 2026</span></div></div>
+        <div class="face front"><img src="img/card.jpg" data-src="images.card" alt="Front of the invitation: an ivory card with a gold arch, a brass lantern, white jasmine and red roses on crimson velvet."><div class="mono"><b data-k="monogram">A&amp;S</b><span data-k="cardCaption">Nikkah · 19 December 2026</span></div></div>
         <div class="face back">
           <p class="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-          <p>With the blessings of Allah, the families of Moideen and Ajmal request the honour of your presence at the Nikkah of</p>
-          <div class="n">Abdulla</div><p>&amp;</p><div class="n">Sahar</div>
-          <div class="d">Saturday, 19 December 2026 · 4:00 PM</div>
-          <p>After Asr prayer<br>Rahmaniya Juma Masjid</p>
+          <p>With the blessings of Allah, the families of <span data-k="groomParent">Moideen</span> and <span data-k="brideParent">Ajmal</span> request the honour of your presence at the Nikkah of</p>
+          <div class="n" data-k="groom">Abdulla</div><p>&amp;</p><div class="n" data-k="bride">Sahar</div>
+          <div class="d" data-k="nikahLong">Saturday, 19 December 2026 · 4:00 PM</div>
+          <p><span data-k="nikahNote">After Asr prayer</span><br><span data-k="nikahVenue">Rahmaniya Juma Masjid</span></p>
         </div>
       </div>
     </div>
@@ -245,15 +245,15 @@ body.opened .cap h1 .l{opacity:1;transform:none;filter:none}
     <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
     <div class="dg">
       <div class="big rv">
-        <div class="wd">Saturday</div>
-        <div class="dd">19</div>
-        <div class="mm">December 2026</div>
-        <div class="tm">4:00 PM</div>
-        <div class="asr">After Asr prayer · India Standard Time</div>
-        <div class="ml">നിക്കാഹ് · ശനിയാഴ്ച</div>
+        <div class="wd" data-k="weekday">Saturday</div>
+        <div class="dd" data-k="day">19</div>
+        <div class="mm" data-k="monthYear">December 2026</div>
+        <div class="tm" data-k="time">4:00 PM</div>
+        <div class="asr"><span data-k="nikahNote">After Asr prayer</span> · <span data-k="tzLabel">India Standard Time</span></div>
+        <div class="ml" data-k="mlLine">നിക്കാഹ് · ശനിയാഴ്ച</div>
       </div>
       <div class="cal rv">
-        <h3>December 2026</h3>
+        <h3 data-k="monthYear">December 2026</h3>
         <table aria-label="December 2026 calendar"><thead><tr><th>Su</th><th>Mo</th><th>Tu</th><th>We</th><th>Th</th><th>Fr</th><th>Sa</th></tr></thead><tbody id="calb"></tbody></table>
         <a class="btn" id="gcal" target="_blank" rel="noopener" href="#">Add to calendar</a>
       </div>
@@ -300,9 +300,9 @@ body.opened .cap h1 .l{opacity:1;transform:none;filter:none}
     <h2 class="rv">The families</h2>
     <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
     <div class="fg">
-      <div class="rv"><div class="n script">Abdulla</div><div class="r">Son of</div><div class="p">Moideen</div></div>
+      <div class="rv"><div class="n script" data-k="groom">Abdulla</div><div class="r">Son of</div><div class="p" data-k="groomParent">Moideen</div></div>
       <div class="amp rv" aria-hidden="true">&amp;</div>
-      <div class="rv"><div class="n script">Sahar</div><div class="r">Daughter of</div><div class="p">Ajmal</div></div>
+      <div class="rv"><div class="n script" data-k="bride">Sahar</div><div class="r">Daughter of</div><div class="p" data-k="brideParent">Ajmal</div></div>
     </div>
     <figure class="verse rv">
       <p class="ar">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
@@ -345,20 +345,20 @@ body.opened .cap h1 .l{opacity:1;transform:none;filter:none}
         </svg></div>
         <div class="tx">
           <span class="k">The Nikkah</span>
-          <h3>Rahmaniya Juma Masjid</h3>
-          <span class="when">Saturday, 19 December 2026 · 4:00 PM</span>
-          <p>After Asr prayer</p>
-          <a class="btn" href="https://share.google/wRBp4kgr0JVKgNFmy" target="_blank" rel="noopener">Get directions</a>
+          <h3 data-k="nikahVenue">Rahmaniya Juma Masjid</h3>
+          <span class="when" data-k="nikahLong">Saturday, 19 December 2026 · 4:00 PM</span>
+          <p data-k="nikahNote">After Asr prayer</p>
+          <a class="btn" data-href="nikah.map" href="https://share.google/wRBp4kgr0JVKgNFmy" target="_blank" rel="noopener">Get directions</a>
         </div>
       </article>
       <article class="vc rv">
-        <div class="pic"><img src="img/mosque.jpg" alt="Painted artwork: a traditional Kerala home with tiled roofs at dusk, lit with fairy lights, lanterns and candles."></div>
+        <div class="pic"><img src="img/mosque.jpg" data-src="images.reception" alt="Painted artwork: a traditional Kerala home with tiled roofs at dusk, lit with fairy lights, lanterns and candles."></div>
         <div class="tx">
           <span class="k">Followed by the</span>
           <h3>Reception</h3>
-          <span class="when">Saturday, 19 December 2026 · 6:00 PM – 11:00 PM</span>
-          <p>At the groom’s home</p>
-          <a class="btn" href="https://maps.app.goo.gl/YT6U9pwYBmhMdnov8?g_st=iw" target="_blank" rel="noopener">Directions to the reception</a>
+          <span class="when" data-k="receptionLong">Saturday, 19 December 2026 · 6:00 PM – 11:00 PM</span>
+          <p data-k="receptionPlace">At the groom’s home</p>
+          <a class="btn" data-href="reception.map" href="https://maps.app.goo.gl/YT6U9pwYBmhMdnov8?g_st=iw" target="_blank" rel="noopener">Directions to the reception</a>
         </div>
       </article>
     </div>
@@ -379,7 +379,7 @@ body.opened .cap h1 .l{opacity:1;transform:none;filter:none}
     <div class="k">Moments</div>
     <h2>Share the love</h2>
     <p>Every photo you take is a gift to us. Add your pictures and videos from the day to our shared album, so we can keep every smile, prayer and blessing forever.</p>
-    <a class="btn" href="https://photos.google.com/" target="_blank" rel="noopener">Add your photos</a>
+    <a class="btn" data-href="albumUrl" href="https://photos.google.com/" target="_blank" rel="noopener">Add your photos</a>
   </div>
 </section>
 
@@ -399,7 +399,7 @@ body.opened .cap h1 .l{opacity:1;transform:none;filter:none}
     <div class="dua rv">
       <p>May Allah bless this union with love, mercy and tranquillity. Ameen.</p>
       <p>Jazakum Allahu Khairan.</p>
-      <div class="sig">A&amp;S</div>
+      <div class="sig" data-k="monogram">A&amp;S</div>
     </div>
     <div class="fin"><button class="btn o" id="replay">Replay intro</button><a class="btn o" href="#top">Return to top</a></div>
   </div>
@@ -435,8 +435,29 @@ dialog textarea{min-height:84px;resize:vertical}
 </dialog>
 
 <script>
-{
+fetch('wedding.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(WD=>{
   const $=id=>document.getElementById(id);
+
+  // ---------- fill the page from wedding.json ----------
+  const tz=WD.timezone, N=new Date(WD.nikah.start), RS=new Date(WD.reception.start), RE=new Date(WD.reception.end);
+  const f=(d,o,loc='en-GB')=>new Intl.DateTimeFormat(loc,{timeZone:tz,...o}).format(d);
+  const time=d=>f(d,{hour:'numeric',minute:'2-digit',hour12:true},'en-US');
+  const longDate=d=>f(d,{weekday:'long',day:'numeric',month:'long',year:'numeric'}).replace(/^(\w+) /,'$1, ');
+  const part=(d,p)=>f(d,{[p]:p==='year'?'numeric':p==='weekday'||p==='month'?'long':'numeric'});
+  const mlDays={Sunday:'ഞായറാഴ്ച',Monday:'തിങ്കളാഴ്ച',Tuesday:'ചൊവ്വാഴ്ച',Wednesday:'ബുധനാഴ്ച',Thursday:'വ്യാഴാഴ്ച',Friday:'വെള്ളിയാഴ്ച',Saturday:'ശനിയാഴ്ച'};
+  const K={groom:WD.groom.name,bride:WD.bride.name,groomParent:WD.groom.parent,brideParent:WD.bride.parent,monogram:WD.monogram,tzLabel:WD.timezoneLabel,
+    nikahNote:WD.nikah.note,nikahVenue:WD.nikah.venue,receptionPlace:WD.reception.place,
+    weekday:part(N,'weekday'),day:part(N,'day'),monthYear:f(N,{month:'long',year:'numeric'}),time:time(N),
+    dateDots:f(N,{day:'2-digit',month:'2-digit',year:'numeric'}).replace(/\//g,' · '),
+    nikahLong:`${longDate(N)} · ${time(N)}`,receptionLong:`${longDate(RS)} · ${time(RS)} – ${time(RE)}`,
+    cardCaption:`Nikkah · ${f(N,{day:'numeric',month:'long',year:'numeric'})}`,mlLine:`നിക്കാഹ് · ${mlDays[part(N,'weekday')]||''}`};
+  const get=p=>p.split('.').reduce((o,k)=>o&&o[k],WD);
+  document.querySelectorAll('[data-k]').forEach(el=>{if(K[el.dataset.k]!=null)el.textContent=K[el.dataset.k]});
+  document.querySelectorAll('[data-href]').forEach(el=>{const v=get(el.dataset.href);if(v)el.href=v});
+  document.querySelectorAll('[data-src]').forEach(el=>{const v=get(el.dataset.src);if(v)el.src=v});
+  document.querySelector('.hero .bgi').style.backgroundImage=`url(${WD.images.hero})`;
+  document.title=`${WD.groom.name} & ${WD.bride.name} Nikkah`;
+  $('names').setAttribute('aria-label',`${WD.groom.name} and ${WD.bride.name}`);
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // intro mandala
@@ -448,22 +469,27 @@ dialog textarea{min-height:84px;resize:vertical}
   $('vstars').innerHTML=vs;
 
   // names split into letters
-  const nm=$('names');const txt='Abdulla & Sahar';
+  const nm=$('names');const txt=`${WD.groom.name} & ${WD.bride.name}`;
   let li=0;nm.innerHTML=txt.split(' ').map(w=>'<span class="w">'+[...w].map(c=>`<span class="l${c==='&'?' amp':''}" style="transition-delay:${(.9+(li++)*.07).toFixed(2)}s" aria-hidden="true">${c==='&'?'&amp;':c}</span>`).join('')+'</span>').join(' ');
 
   // calendar: 1 Dec 2026 is a Tuesday
-  let cells=Array(2).fill('<td></td>');
-  for(let d=1;d<=31;d++)cells.push(d===19?`<td class="ev"><span>${d}</span></td>`:`<td>${d}</td>`);
+  // calendar for the Nikah's month, event days circled
+  const y=+part(N,'year'), mo=new Date(N.toLocaleString('en-US',{timeZone:tz})).getMonth();
+  const first=new Date(Date.UTC(y,mo,1)).getUTCDay(), days=new Date(Date.UTC(y,mo+1,0)).getUTCDate();
+  const evDays=[N,RS].filter(d=>new Date(d.toLocaleString('en-US',{timeZone:tz})).getMonth()===mo).map(d=>+part(d,'day'));
+  let cells=Array(first).fill('<td></td>');
+  for(let d=1;d<=days;d++)cells.push(evDays.includes(d)?`<td class="ev"><span>${d}</span></td>`:`<td>${d}</td>`);
   while(cells.length%7)cells.push('<td></td>');
   let rows='';for(let i=0;i<cells.length;i+=7)rows+='<tr>'+cells.slice(i,i+7).join('')+'</tr>';
   $('calb').innerHTML=rows;
-  $('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Nikkah of Abdulla & Sahar')+'&dates=20261219T103000Z/20261219T123000Z&location='+encodeURIComponent('Rahmaniya Juma Masjid')+'&details='+encodeURIComponent('After Asr prayer. Reception at the groom’s home, 6:00 PM – 11:00 PM.');
+  const utc=d=>new Date(d).toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+  $('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(`Nikkah of ${WD.groom.name} & ${WD.bride.name}`)+'&dates='+utc(WD.nikah.start)+'/'+utc(WD.nikah.end)+'&location='+encodeURIComponent(WD.nikah.venue)+'&details='+encodeURIComponent(`${WD.nikah.note}. Reception: ${WD.reception.place}, ${time(RS)} – ${time(RE)}.`);
 
   // countdown rings
   const units=[['Days',864e5,30],['Hours',36e5,24],['Mins',6e4,60],['Secs',1e3,60]];
   const C=2*Math.PI*46;
   $('cdg').innerHTML=units.map((u,i)=>`<div class="ringc"><svg viewBox="0 0 100 100"><circle class="tr" cx="50" cy="50" r="46"/><circle class="pg" id="p${i}" cx="50" cy="50" r="46" stroke-dasharray="${C.toFixed(1)}"/></svg><div><b id="v${i}">0</b><span>${u[0]}</span></div></div>`).join('');
-  const target=new Date('2026-12-19T16:00:00+05:30').getTime();
+  const target=N.getTime();
   const pad=n=>String(n).padStart(2,'0');
   const tick=()=>{let ms=Math.max(0,target-Date.now());const v=[];let r=ms;
     for(const u of units){const q=Math.floor(r/u[1]);v.push(q);r-=q*u[1]}
@@ -482,7 +508,7 @@ dialog textarea{min-height:84px;resize:vertical}
   else rvs.forEach(el=>el.classList.add('in'));
 
   // ---------- music: the couple's chosen song (music/song.mp3), faded in gently ----------
-  const au=new Audio('music/song.mp3');au.loop=true;au.preload='auto';au.volume=0;
+  const au=new Audio(WD.song);au.loop=true;au.preload='auto';au.volume=0;
   let playing=false,fadeT=null;
   const fade=(to,ms)=>{clearInterval(fadeT);const from=au.volume,st=performance.now();fadeT=setInterval(()=>{const k=Math.min(1,(performance.now()-st)/ms);au.volume=from+(to-from)*k;if(k>=1){clearInterval(fadeT);if(to===0)au.pause()}},50)};
   function startMusic(){au.play().then(()=>{playing=true;fade(.85,2500);$('mus').classList.add('on');$('mus').setAttribute('aria-pressed','true')}).catch(()=>{})}
@@ -536,7 +562,7 @@ dialog textarea{min-height:84px;resize:vertical}
   }
   addEventListener('pointerdown',e=>burst(e.clientX,e.clientY,e.pointerType==='mouse'?8:14));
   if(!matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{if(Math.random()<.5)grain(e.clientX,e.clientY)},{passive:true});
-}
+}).catch(err=>{document.body.classList.remove('lock');document.body.insertAdjacentHTML('afterbegin','<p style="position:relative;z-index:99;margin:0;padding:14px 18px;background:#fbf3e6;color:#4a0812;font:15px Jost,sans-serif">Could not load wedding.json. Open the site through a web server (see README), not by double-clicking the file.</p>')});
 </script>
 </body>
 </html>
