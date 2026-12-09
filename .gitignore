@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# Songs are copyrighted: keep them out of the public repo
+*.mp3
+
+# Secrets (API keys) never go to GitHub
+.env
