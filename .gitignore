@@ -6,3 +6,6 @@
 
 # Secrets (API keys) never go to GitHub
 .env
+
+# Built sites (made by build.py)
+dist/

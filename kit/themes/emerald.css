@@ -1,0 +1,24 @@
+/* Theme: emerald — deep green with antique gold and jasmine white */
+:root{
+  --bg:#0b3b2e;
+  --deep:#03170f;
+  --wine:#072a20;
+  --red:#0f4a39;
+  --crim:#17654d;
+  --band2:#0a3528;
+  --accent-ink:#0f5a43;
+  --ink:#f6efe0;
+  --soft:#cfdcd2;
+  --gold:#d9b25f;
+  --gold2:#f3d98f;
+  --gold-hi:#f6e2a8;
+  --gold-lo:#c0903c;
+  --gold-dk:#8f6a24;
+  --line:rgba(217,178,95,.4);
+  --card:#fbf6ea;
+  --card-ink:#0b3b2e;
+  --card-muted:#3d5249;
+  --petal-a:#e9dfc8;   /* jasmine petals instead of roses */
+  --petal-b:#fffaf0;
+  --petal-c:#f3d98f;
+}

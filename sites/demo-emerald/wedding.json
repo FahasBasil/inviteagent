@@ -1,0 +1,39 @@
+{
+  "_note": "Sample couple for testing the kit. Not a real wedding.",
+  "design": {
+    "theme": "emerald",
+    "intro": "palace-doors",
+    "cursor": "rose-petals"
+  },
+  "groom": {
+    "name": "Irfan",
+    "parent": "Basheer"
+  },
+  "bride": {
+    "name": "Hiba",
+    "parent": "Kareem"
+  },
+  "monogram": "I&H",
+  "timezone": "Asia/Kolkata",
+  "timezoneLabel": "India Standard Time",
+  "nikah": {
+    "start": "2027-04-25T11:00:00+05:30",
+    "end": "2027-04-25T13:00:00+05:30",
+    "note": "After Dhuhr prayer",
+    "venue": "Mishkal Juma Masjid",
+    "map": "https://www.google.com/maps/search/?api=1&query=Mishkal+Mosque+Kozhikode"
+  },
+  "reception": {
+    "start": "2027-04-25T19:00:00+05:30",
+    "end": "2027-04-25T22:00:00+05:30",
+    "place": "At the groom’s home",
+    "map": "https://www.google.com/maps/search/?api=1&query=Kozhikode"
+  },
+  "albumUrl": "https://photos.google.com/",
+  "song": "",
+  "images": {
+    "hero": "img/hero.jpg",
+    "card": "img/card.jpg",
+    "reception": "img/mosque.jpg"
+  }
+}

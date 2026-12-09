@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wedding invitation</title>
+<meta name="claude:search" content="A digital Nikkah invitation website for a Kerala Muslim wedding. Guests open it to a whirling dervish and their song, then see painted artwork of the couple under a silk arch, a flip invitation card, a December calendar, live countdown, families, venue and reception at the groom's home, a photo album link and an RSVP form, with falling rose petals and a gold sparkle cursor. Like a luxury wedding e-invite or wedding microsite.">
+<link id="theme" rel="stylesheet" href="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Marcellus&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&family=Amiri:wght@400;700&family=Manjari:wght@400;700&display=swap">
+<style>
+/* VOICE occasion: regal, romantic, hushed; a Kerala Muslim Nikkah at night with a Sufi soul
+   IDEA a crimson silk invitation box: opened by a whirling dervish, lit by brass lanterns, scattered with rose petals
+   PICTURE AI-painted artwork of the couple under a red silk arch, framed in a gold mihrab window
+   COLOUR deep wine ground, crimson bands, antique gold, ivory card stock
+   TYPE Allura for names, Marcellus headings, Cormorant Garamond for verse, Jost text, Amiri Arabic, Manjari Malayalam
+   LAYOUT one centred column like a scroll being unrolled; arch hero fills the first screen; bands alternate wine and crimson */
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Jost,system-ui,sans-serif;overflow-x:clip}
+body.lock{overflow:hidden}
+h2{font:400 clamp(34px,5.6vw,50px)/1.1 Marcellus,Georgia,serif;color:var(--gold2);margin:0;text-wrap:balance}
+.band{padding:clamp(64px,9vw,110px) max(5vw,18px,env(safe-area-inset-left));text-align:center;position:relative}
+.wrap{max-width:1000px;margin:0 auto}
+.ar{font-family:Amiri,serif;direction:rtl}
+.ml{font-family:Manjari,sans-serif}
+.script{font-family:Allura,cursive;font-weight:400}
+.orn{display:block;width:200px;height:18px;margin:16px auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 28px;border-radius:40px;border:0;background:linear-gradient(100deg,var(--gold2),var(--gold-lo) 55%,var(--gold2));color:var(--wine);font:500 16px Jost,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.3);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.4)}
+.btn.o{background:transparent;color:var(--gold2);border:1px solid var(--gold);box-shadow:none}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.rv{opacity:1}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="lock">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gold" x1="0" x2="1" y1="0" y2="1"><stop offset="0" style="stop-color:var(--gold-hi)"/><stop offset=".5" style="stop-color:var(--gold-lo)"/><stop offset="1" style="stop-color:var(--gold2)"/></linearGradient>
+  <symbol id="orn" viewBox="0 0 200 18"><path d="M0 9h74M126 9h74" style="stroke:var(--gold)"/><path d="M100 1l8 8-8 8-8-8z" fill="none" style="stroke:var(--gold)"/><path d="M100 5l4 4-4 4-4-4z" style="fill:var(--gold)"/><circle cx="82" cy="9" r="2" style="fill:var(--gold)"/><circle cx="118" cy="9" r="2" style="fill:var(--gold)"/></symbol>
+  <symbol id="star" viewBox="-50 -50 100 100"><g fill="none" style="stroke:var(--gold)"><rect x="-32" y="-32" width="64" height="64"/><rect x="-32" y="-32" width="64" height="64" transform="rotate(45)"/><circle r="22"/><circle r="46" stroke-opacity=".5"/></g></symbol>
+</defs></svg>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<style>#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}</style>
+
+<style>#intro{position:fixed;inset:0;z-index:50}#intro.gone{display:none}#intro:empty{background:var(--deep)}</style>
+<div id="intro" role="dialog" aria-label="Invitation cover"></div>
+
+<style>
+.mus{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:55;width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);background:color-mix(in srgb,var(--wine) 80%,transparent);color:var(--gold2);display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px)}
+.mus .bars{display:flex;gap:3px;align-items:flex-end;height:18px}
+.mus .bars i{width:3px;background:var(--gold2);border-radius:2px;height:4px}
+.mus.on .bars i{animation:eq 1s ease-in-out infinite}
+.mus.on .bars i:nth-child(2){animation-delay:-.3s}.mus.on .bars i:nth-child(3){animation-delay:-.6s}.mus.on .bars i:nth-child(4){animation-delay:-.15s}
+.mus[hidden]{display:none}
+@keyframes eq{0%,100%{height:4px}50%{height:18px}}
+</style>
+<button class="mus" id="mus" aria-label="Music on or off" aria-pressed="false"><span class="bars"><i></i><i></i><i></i><i></i></span></button>
+
+<style>
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;padding:28px 16px 60px;overflow:hidden;text-align:center}
+.hero .bgi{position:absolute;inset:-40px;background:url(img/hero.jpg) center/cover;filter:blur(28px) brightness(.45) saturate(1.3)}
+.hero .hm{position:absolute;left:50%;top:48%;width:min(140vw,1100px);aspect-ratio:1;transform:translate(-50%,-50%);opacity:.18;animation:spin 120s linear infinite}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.hero .hm svg{width:100%;height:100%}
+.cap h1 .w{white-space:nowrap}
+.hero .tint{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 45%,color-mix(in srgb,var(--red) 15%,transparent),color-mix(in srgb,var(--deep) 85%,transparent))}
+.archf{position:relative;width:min(88vw,440px,calc((100svh - 130px)*.6));margin:0 auto;aspect-ratio:9/15;border-radius:220px 220px 14px 14px;padding:8px;background:linear-gradient(160deg,var(--gold2),var(--gold-dk) 45%,var(--gold2));box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.archi{position:relative;width:100%;height:100%;border-radius:212px 212px 8px 8px;overflow:hidden;border:1px solid rgba(255,240,210,.6)}
+.archi img{width:100%;height:100%;object-fit:cover;transform:scale(1.18);transition:transform 9s cubic-bezier(.2,.6,.2,1)}
+body.opened .archi img{transform:scale(1)}
+.archi::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,color-mix(in srgb,var(--deep) 25%,transparent) 60%,color-mix(in srgb,var(--deep) 92%,transparent))}
+.cap{position:absolute;left:0;right:0;bottom:22px;z-index:2;padding:0 16px}
+.cap .ar{font-size:clamp(17px,4vw,21px);color:var(--gold2);margin:0}
+.cap .of{margin:2px 0 0;font:500 17px "Cormorant Garamond",serif;color:var(--soft)}
+.cap h1{margin:0;font-size:clamp(52px,13vw,76px);line-height:1;color:var(--ink);text-shadow:0 2px 16px rgba(0,0,0,.6)}
+.cap h1 .l{display:inline-block;opacity:0;transform:translateY(16px);filter:blur(6px);transition:opacity .7s,transform .7s,filter .7s}
+body.opened .cap h1 .l{opacity:1;transform:none;filter:none}
+.cap h1 .amp{color:var(--gold)}
+.cap .dt{display:inline-block;margin-top:8px;font:600 18px "Cormorant Garamond",serif;color:var(--gold2);border-block:1px solid var(--line);padding:4px 14px;white-space:nowrap}
+.cue{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:2;color:var(--soft);font-size:13px;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px}
+.cue i{width:1px;height:30px;background:linear-gradient(var(--gold2),transparent);animation:drop 2s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.note{font-size:13px;color:var(--soft);opacity:.75;margin:18px 0 0;position:relative}
+</style>
+<header class="hero" id="top">
+  <div class="bgi" aria-hidden="true"></div><div class="tint" aria-hidden="true"></div><div class="hm" aria-hidden="true"><svg viewBox="-300 -300 600 600" data-mandala></svg></div>
+  <div>
+    <div class="archf">
+      <div class="archi">
+        <img src="img/hero.jpg" data-src="images.hero" alt="Painted artwork: a bride in a red gown with her head covered by a red and gold shawl, and a groom in an embroidered ivory sherwani with a maroon shawl, walking hand in hand under crimson silk and brass lanterns.">
+        <div class="cap">
+          <p class="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+          <p class="of">The Nikkah of</p>
+          <h1 class="script" id="names" aria-label="Abdulla and Sahar">Abdulla &amp; Sahar</h1>
+          <span class="dt" data-k="dateDots">19 · 12 · 2026</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <a class="cue" href="#invitation">Scroll<i></i></a>
+</header>
+
+<style>
+.inv{background:linear-gradient(180deg,var(--deep),var(--wine))}
+.flipbox{perspective:1800px;width:min(86vw,400px);margin:30px auto 0;cursor:pointer}
+.flip{position:relative;aspect-ratio:3/4;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.4,.1,.2,1)}
+.flipbox.on .flip{transform:rotateY(180deg)}
+.flipbox:hover .flip{transform:rotateY(-6deg)}
+.flipbox.on:hover .flip{transform:rotateY(186deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:10px;overflow:hidden;box-shadow:0 26px 50px rgba(0,0,0,.55)}
+.front img{width:100%;height:100%;object-fit:cover}
+.mono{position:absolute;left:0;right:0;top:41%;text-align:center;color:var(--accent-ink)}
+.mono b{display:block;font:400 clamp(62px,17vw,88px)/1 Allura,cursive}
+.mono span{display:block;font:600 14px "Cormorant Garamond",serif;color:var(--gold-dk);margin-top:4px}
+.back{transform:rotateY(180deg);background:var(--card);color:var(--card-ink);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px 26px;text-align:center}
+.back::before{content:"";position:absolute;inset:12px;border:1.5px solid var(--gold-lo);border-radius:6px}
+.back::after{content:"";position:absolute;inset:19px;border:1px solid color-mix(in srgb,var(--gold-lo) 50%,transparent);border-radius:170px 170px 4px 4px}
+.back>*{position:relative;z-index:1}
+.back .ar{font-size:20px;color:var(--accent-ink);margin:0}
+.back p{margin:6px 0;font:500 clamp(15px,3.8vw,18px)/1.45 "Cormorant Garamond",serif}
+.back .n{font:400 clamp(40px,10vw,52px)/1.05 Allura,cursive;color:var(--accent-ink);margin:2px 0}
+.back .d{font:600 17px "Cormorant Garamond",serif;border-block:1px solid var(--gold-lo);padding:4px 10px;margin:8px 0}
+.turn{margin-top:22px}
+.hint{display:block;margin-top:10px;font-size:14px;color:var(--soft)}
+</style>
+<section class="band inv" id="invitation">
+  <div class="wrap">
+    <h2 class="rv">The Invitation</h2>
+    <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+    <div class="flipbox rv" id="card" role="button" tabindex="0" aria-label="Wedding invitation card. Activate to turn it over.">
+      <div class="flip">
+        <div class="face front"><img src="img/card.jpg" data-src="images.card" alt="Front of the invitation: an ivory card with a gold arch, a brass lantern, white jasmine and red roses on crimson velvet."><div class="mono"><b data-k="monogram">A&amp;S</b><span data-k="cardCaption">Nikkah · 19 December 2026</span></div></div>
+        <div class="face back">
+          <p class="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+          <p>With the blessings of Allah, the families of <span data-k="groomParent">Moideen</span> and <span data-k="brideParent">Ajmal</span> request the honour of your presence at the Nikkah of</p>
+          <div class="n" data-k="groom">Abdulla</div><p>&amp;</p><div class="n" data-k="bride">Sahar</div>
+          <div class="d" data-k="nikahLong">Saturday, 19 December 2026 · 4:00 PM</div>
+          <p><span data-k="nikahNote">After Asr prayer</span><br><span data-k="nikahVenue">Rahmaniya Juma Masjid</span></p>
+        </div>
+      </div>
+    </div>
+    <button class="btn o turn" id="turn">Turn the card</button>
+    <span class="hint">Tap the card to turn it over</span>
+  </div>
+</section>
+
+<style>
+.date{background:var(--bg)}
+.dg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,60px);align-items:center;margin-top:30px;text-align:center}
+.big .wd{font:500 22px "Cormorant Garamond",serif;color:var(--soft)}
+.big .dd{font:400 clamp(90px,18vw,150px)/.9 Marcellus,serif;color:var(--gold2);background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));-webkit-background-clip:text;background-clip:text;color:transparent}
+.big .mm{font:400 clamp(26px,4.4vw,34px) Marcellus,serif;color:var(--ink)}
+.big .tm{margin-top:12px;font:600 22px "Cormorant Garamond",serif;color:var(--gold2)}
+.big .asr{color:var(--soft);font-size:15px}
+.big .ml{color:var(--gold);margin-top:6px}
+.cal{background:var(--card);color:var(--card-ink);border-radius:14px;padding:20px 18px;box-shadow:0 18px 40px rgba(0,0,0,.4);max-width:400px;width:100%;margin:0 auto}
+.cal h3{margin:0 0 8px;font:400 24px Marcellus,serif;color:var(--accent-ink)}
+.cal table{width:100%;border-collapse:collapse;font-size:15px}
+.cal th{font-weight:500;color:var(--gold-dk);font-size:13px;padding:4px 0}
+.cal td{padding:4px 0;height:38px}
+.cal td.ev span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent-ink);color:var(--card);font-weight:500;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent-ink) 18%,transparent);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px transparent}}
+.cal .btn{margin-top:14px;min-height:46px;font-size:15px}
+@media(max-width:700px){.dg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band date">
+  <div class="wrap">
+    <h2 class="rv">The Nikkah</h2>
+    <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+    <div class="dg">
+      <div class="big rv">
+        <div class="wd" data-k="weekday">Saturday</div>
+        <div class="dd" data-k="day">19</div>
+        <div class="mm" data-k="monthYear">December 2026</div>
+        <div class="tm" data-k="time">4:00 PM</div>
+        <div class="asr"><span data-k="nikahNote">After Asr prayer</span> · <span data-k="tzLabel">India Standard Time</span></div>
+        <div class="ml" data-k="mlLine">നിക്കാഹ് · ശനിയാഴ്ച</div>
+      </div>
+      <div class="cal rv">
+        <h3 data-k="monthYear">December 2026</h3>
+        <table aria-label="December 2026 calendar"><thead><tr><th>Su</th><th>Mo</th><th>Tu</th><th>We</th><th>Th</th><th>Fr</th><th>Sa</th></tr></thead><tbody id="calb"></tbody></table>
+        <a class="btn" id="gcal" target="_blank" rel="noopener" href="#">Add to calendar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cnt{background:linear-gradient(180deg,var(--red),var(--band2))}
+.cdg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2.4vw,24px);max-width:680px;margin:30px auto 0}
+.ringc{position:relative;aspect-ratio:1}
+.ringc svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ringc circle{fill:none;stroke-width:3}
+.ringc .tr{stroke:color-mix(in srgb,var(--gold2) 18%,transparent)}
+.ringc .pg{stroke:url(#gold);stroke-linecap:round;transition:stroke-dashoffset .6s}
+.ringc div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ringc b{font:400 clamp(28px,6.6vw,50px)/1 Marcellus,serif;color:var(--gold2);font-variant-numeric:tabular-nums}
+.ringc span{font-size:clamp(12px,2.4vw,14px);color:var(--soft)}
+.cnt .line{margin-top:20px;color:var(--soft)}
+</style>
+<section class="band cnt">
+  <div class="wrap">
+    <h2 class="rv">Counting down to the Nikkah</h2>
+    <div class="cdg" id="cdg"></div>
+    <p class="line" id="cline"></p>
+  </div>
+</section>
+
+<style>
+.fam{background:var(--wine)}
+.fg{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px;align-items:center;margin-top:30px}
+.fg .n{font-size:clamp(56px,10vw,76px);line-height:1.05;color:var(--ink)}
+.fg .r{color:var(--gold);font-size:15px;margin:6px 0 2px}
+.fg .p{font:500 24px "Cormorant Garamond",serif;color:var(--soft)}
+.fg .amp{font:400 70px/1 Allura,cursive;color:var(--gold)}
+.verse{max-width:720px;margin:44px auto 0;padding:30px clamp(18px,4vw,40px);border:1px solid var(--line);border-radius:200px 200px 16px 16px;background:radial-gradient(80% 70% at 50% 0%,color-mix(in srgb,var(--crim) 45%,transparent),transparent)}
+.verse .ar{font-size:clamp(21px,4.2vw,28px);line-height:2;color:var(--gold2);margin:0}
+.verse p{font:italic 500 clamp(18px,3.4vw,21px)/1.55 "Cormorant Garamond",serif;color:var(--ink);margin:12px 0 6px}
+.verse cite{font-style:normal;font-size:14px;color:var(--soft)}
+@media(max-width:620px){.fg{grid-template-columns:minmax(0,1fr);gap:10px}}
+</style>
+<section class="band fam">
+  <div class="wrap">
+    <h2 class="rv">The families</h2>
+    <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+    <div class="fg">
+      <div class="rv"><div class="n script" data-k="groom">Abdulla</div><div class="r">Son of</div><div class="p" data-k="groomParent">Moideen</div></div>
+      <div class="amp rv" aria-hidden="true">&amp;</div>
+      <div class="rv"><div class="n script" data-k="bride">Sahar</div><div class="r">Daughter of</div><div class="p" data-k="brideParent">Ajmal</div></div>
+    </div>
+    <figure class="verse rv">
+      <p class="ar">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+      <p>“And among His signs is that He created for you spouses from among yourselves, that you may find tranquillity in them; and He placed between you affection and mercy.”</p>
+      <cite>Qur’an 30:21</cite>
+    </figure>
+  </div>
+</section>
+
+<style>
+.ven{background:var(--bg)}
+.vg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:30px;text-align:left}
+.vc{position:relative;border-radius:16px;overflow:hidden;background:var(--card);color:var(--card-ink);display:flex;flex-direction:column;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.vc .pic{height:230px;position:relative;overflow:hidden;background:linear-gradient(180deg,var(--crim),var(--band2))}
+.vc .pic img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.vc:hover .pic img{transform:scale(1.06)}
+.vc .pic svg{position:absolute;inset:0;width:100%;height:100%}
+.vc .tx{padding:22px 24px 26px;display:flex;flex-direction:column;gap:6px;flex:1}
+.vc .k{font-size:14px;color:var(--gold-dk)}
+.vc h3{margin:0;font:400 28px/1.15 Marcellus,serif;color:var(--accent-ink)}
+.vc p{margin:0;color:var(--card-muted);font-size:16px}
+.vc .when{font:600 18px "Cormorant Garamond",serif;color:var(--card-ink)}
+.vc .btn{margin-top:auto;align-self:flex-start}
+.vc .tx .btn{margin-top:14px}
+@media(max-width:720px){.vg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band ven" id="venue">
+  <div class="wrap">
+    <h2 class="rv">Where we gather</h2>
+    <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+    <div class="vg">
+      <article class="vc rv">
+        <div class="pic"><svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <g style="fill:var(--gold2)" opacity=".8" id="vstars"></g>
+          <path d="M120 230V120C120 70 160 40 200 26C240 40 280 70 280 120V230Z" style="fill:var(--ink)" opacity=".14"/>
+          <path d="M140 230V126C140 86 170 62 200 50C230 62 260 86 260 126V230Z" fill="none" style="stroke:var(--gold)" stroke-width="2"/>
+          <path d="M152 230V130C152 98 176 78 200 68C224 78 248 98 248 130V230Z" style="fill:var(--wine)"/>
+          <g transform="translate(200 92)"><line y1="-24" y2="0" style="stroke:var(--gold)"/><path d="M-9 0h18l4 7v22l-4 7h-18l-4-7V7z" fill="url(#gold)"/><rect x="-6" y="7" width="12" height="20" fill="#ffe3a0"/></g>
+          <g transform="translate(330 60)"><circle r="18" fill="url(#gold)"/><circle cx="8" cy="-5" r="15" style="fill:var(--red)"/></g>
+        </svg></div>
+        <div class="tx">
+          <span class="k">The Nikkah</span>
+          <h3 data-k="nikahVenue">Rahmaniya Juma Masjid</h3>
+          <span class="when" data-k="nikahLong">Saturday, 19 December 2026 · 4:00 PM</span>
+          <p data-k="nikahNote">After Asr prayer</p>
+          <a class="btn" data-href="nikah.map" href="https://share.google/wRBp4kgr0JVKgNFmy" target="_blank" rel="noopener">Get directions</a>
+        </div>
+      </article>
+      <article class="vc rv">
+        <div class="pic"><img src="img/mosque.jpg" data-src="images.reception" alt="Painted artwork: a traditional Kerala home with tiled roofs at dusk, lit with fairy lights, lanterns and candles."></div>
+        <div class="tx">
+          <span class="k">Followed by the</span>
+          <h3>Reception</h3>
+          <span class="when" data-k="receptionLong">Saturday, 19 December 2026 · 6:00 PM – 11:00 PM</span>
+          <p data-k="receptionPlace">At the groom’s home</p>
+          <a class="btn" data-href="reception.map" href="https://maps.app.goo.gl/YT6U9pwYBmhMdnov8?g_st=iw" target="_blank" rel="noopener">Directions to the reception</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.share{background:linear-gradient(180deg,var(--band2),var(--wine))}
+.share .box{max-width:700px;margin:0 auto;padding:40px clamp(20px,5vw,50px);border:1px solid var(--line);border-radius:18px;position:relative;overflow:hidden}
+.share .box svg.st{position:absolute;width:260px;height:260px;right:-80px;top:-80px;opacity:.25;animation:spin2 60s linear infinite}
+@keyframes spin2{to{transform:rotate(360deg)}}
+.share .k{color:var(--gold);font-size:15px}
+.share p{color:var(--soft);max-width:52ch;margin:12px auto 22px}
+</style>
+<section class="band share">
+  <div class="box rv">
+    <svg class="st" aria-hidden="true"><use href="#star"/></svg>
+    <div class="k">Moments</div>
+    <h2>Share the love</h2>
+    <p>Every photo you take is a gift to us. Add your pictures and videos from the day to our shared album, so we can keep every smile, prayer and blessing forever.</p>
+    <a class="btn" data-href="albumUrl" href="https://photos.google.com/" target="_blank" rel="noopener">Add your photos</a>
+  </div>
+</section>
+
+<style>
+.close{background:radial-gradient(80% 70% at 50% 0%,var(--crim),var(--bg) 70%)}
+.close h2{max-width:20ch;margin:0 auto}
+.close .btn{margin-top:28px}
+.dua{margin:40px auto 0;max-width:560px}
+.dua p{margin:4px 0;font:italic 500 21px "Cormorant Garamond",serif;color:var(--ink)}
+.dua .sig{font:400 64px/1.2 Allura,cursive;color:var(--gold2);margin-top:12px}
+.fin{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+</style>
+<section class="band close" id="rsvp">
+  <div class="wrap">
+    <h2 class="rv">We would be honoured by your presence at our Nikkah</h2>
+    <button class="btn rv" id="rsvpBtn">RSVP</button>
+    <div class="dua rv">
+      <p>May Allah bless this union with love, mercy and tranquillity. Ameen.</p>
+      <p>Jazakum Allahu Khairan.</p>
+      <div class="sig" data-k="monogram">A&amp;S</div>
+    </div>
+    <div class="fin"><button class="btn o" id="replay">Replay intro</button><a class="btn o" href="#top">Return to top</a></div>
+  </div>
+</section>
+
+<style>
+dialog{border:1px solid var(--gold);border-radius:18px;background:var(--wine);color:var(--ink);padding:28px clamp(18px,5vw,36px);width:min(94vw,520px);max-height:92svh}
+dialog::backdrop{background:color-mix(in srgb,var(--deep) 75%,transparent);backdrop-filter:blur(4px)}
+dialog h3{margin:0;font:400 54px/1 Allura,cursive;color:var(--gold2);text-align:center}
+dialog form{display:grid;gap:14px;margin-top:16px}
+dialog label{display:block;font-size:15px;color:var(--soft);margin-bottom:6px}
+dialog input,dialog select,dialog textarea{width:100%;font:16px Jost,sans-serif;color:var(--ink);background:color-mix(in srgb,var(--red) 35%,transparent);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
+dialog textarea{min-height:84px;resize:vertical}
+.yn{display:flex;gap:10px;flex-wrap:wrap}
+.yn label{flex:1;display:flex;align-items:center;gap:8px;margin:0;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:30px;color:var(--ink);cursor:pointer}
+.yn input{width:18px;height:18px;min-height:0;accent-color:var(--gold)}
+.row{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:6px}
+#thanks{display:none;text-align:center}
+#thanks p{color:var(--soft)}
+</style>
+<dialog id="dlg" aria-label="RSVP">
+  <div id="formwrap">
+    <h3>RSVP</h3>
+    <form id="f" method="dialog">
+      <div><label for="nm">Your name</label><input id="nm" required autocomplete="name"></div>
+      <div class="yn"><label><input type="radio" name="go" id="y" checked> Joyfully attending</label><label><input type="radio" name="go" id="n"> Unable to attend</label></div>
+      <div><label for="ct">Number of guests</label><select id="ct"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></div>
+      <div><label for="msg">A dua for the couple</label><textarea id="msg"></textarea></div>
+      <div class="row"><button type="button" class="btn o" id="cancel">Close</button><button type="submit" class="btn">Send RSVP</button></div>
+    </form>
+  </div>
+  <div id="thanks"><h3>Jazakallah</h3><p id="tk"></p><button class="btn o" id="tclose">Close</button></div>
+</dialog>
+
+<script src="kit/core.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+/* Theme: crimson — deep wine and red with antique gold */
+:root{
+  --bg:#4a0812;        /* main page background */
+  --deep:#24030a;      /* darkest shade: intro, overlays */
+  --wine:#3a050d;      /* dark bands, button text */
+  --red:#7d1022;       /* countdown band, inputs */
+  --crim:#9c1a2e;      /* bright highlight band */
+  --band2:#5c0b18;     /* second band shade */
+  --accent-ink:#8e1527;/* headings and circles on the ivory cards */
+  --ink:#fbf0de;       /* main text */
+  --soft:#ebcfbf;      /* quieter text */
+  --gold:#d9b064;
+  --gold2:#f5dc9e;     /* light gold */
+  --gold-hi:#f6e0a4;   /* gold highlight */
+  --gold-lo:#c38d3a;   /* gold shadow */
+  --gold-dk:#9c6a26;   /* dark gold */
+  --line:rgba(217,176,100,.42);
+  --card:#fbf3e6;      /* ivory card stock */
+  --card-ink:#4a0812;
+  --card-muted:#5a3a30;
+  --petal-a:#7d0f22;   /* falling petals: deep end */
+  --petal-b:#c4243d;   /* falling petals: bright end */
+  --petal-c:#fffaf0;   /* the occasional white petal */
+}

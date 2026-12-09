@@ -1,6 +1,17 @@
 {
-  "groom": { "name": "Abdulla", "parent": "Moideen" },
-  "bride": { "name": "Sahar", "parent": "Ajmal" },
+  "design": {
+    "theme": "crimson",
+    "intro": "dervish",
+    "cursor": "gold-dust"
+  },
+  "groom": {
+    "name": "Abdulla",
+    "parent": "Moideen"
+  },
+  "bride": {
+    "name": "Sahar",
+    "parent": "Ajmal"
+  },
   "monogram": "A&S",
   "timezone": "Asia/Kolkata",
   "timezoneLabel": "India Standard Time",
